@@ -27,7 +27,7 @@ export const WEDDING = {
     about: 'हसतमुख, जिद्दी आणि कलाप्रेमी. चित्रकला, नृत्य आणि वाचनाची आवड.',
     address: 'मु. पो. विंग, ता. खंडाळा, जि. सातारा.',
   },
-  credit: { text: `© ${new Date().getFullYear()} All rights reserved.`, name: 'GuruWebs', url: 'https://guruwebs.netlify.app/' },  // add a website link in url to make the name clickable
+  credit: { textLine1: `© ${new Date().getFullYear()} All rights reserved.`, textLine2: 'Designed with ❤️ by', name: 'GuruWebs', url: 'https://guruwebs.netlify.app/' },  // add a website link in url to make the name clickable
   venue: 'विराज मल्टीपर्पज हॉल',
   address: 'मु. पो. पारगांव , तालुका खंडाळा , जिल्हा सातारा . बेंगलोर हायवे शेजारी',
   mapLink: 'https://maps.app.goo.gl/CyTvsHJmjzoB4vmM9',  // paste your Google Maps link
