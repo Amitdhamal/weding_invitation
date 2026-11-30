@@ -41,8 +41,10 @@ li::before {
 }
 
 .card {
+  position: relative;
   background: #fff;
   padding: 14px 20px;
+  padding-right: 128px;
   border-radius: 16px;
   border: 1px solid #c85a0633;
   border-left: 6px solid var(--saffron);
@@ -59,6 +61,17 @@ li::before {
 h3 {
   color: var(--maroon);
   font-size: 1.4rem;
+}
+
+.event-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  transform: translateY(-50%);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #7a102033);
 }
 
 small {
@@ -121,7 +134,13 @@ small {
   }
 
   .card {
-    padding: 14px 16px;
+    padding: 14px 112px 14px 16px;
+  }
+
+  .event-icon {
+    right: 10px;
+    width: 88px;
+    height: 88px;
   }
 
   h3 {
