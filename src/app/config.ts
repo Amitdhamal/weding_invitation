@@ -1,4 +1,24 @@
 // ✏️ EDIT THIS FILE to personalise the invitation.
+const createEvent = (
+  name: string,
+  en: string,
+  date: string,
+  startTime: string,
+  endTime: string,
+  startAt: string,
+  endAt: string,
+  image: string,
+) => ({
+  name,
+  en,
+  startTime,
+  endTime,
+  startAt,
+  endAt,
+  when: `${date}, ${startTime}`,
+  image,
+});
+
 export const WEDDING = {
   header: 'शुभविवाह आमंत्रण पत्रिका',
   groom: 'रोहन',
@@ -38,11 +58,11 @@ export const WEDDING = {
     { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
   ],
   events: [
-    { name: 'उटणे कार्यक्रम', en: 'Utane', when: '२७ फेब्रुवारी, सायं ६:००', image: './assets/icons/utane.png' },
-    { name: 'सुपारी साखरपुडा', en: 'Engagement', when: '२८ फेब्रुवारी, सकाळी ११:००', image: './assets/icons/betel-nut.svg' },
-    { name: 'हळदी समारंभ', en: 'Haldi ceremony', when: '२८ फेब्रुवारी, दुपारी १:००', image: './assets/icons/haldi.png' },
-    { name: 'स्नेहभोजन', en: 'Bhojan Samarambha', when: '२८ फेब्रुवारी, दुपारी २ ते सायं ८', image: './assets/icons/thali.png' },
-    { name: '✦ लग्न ✦', en: 'Muhurat', when: '२८ फेब्रुवारी, सायं ४:२६', image: './assets/icons/muhurta.png' },
+    createEvent('उटणे कार्यक्रम', 'Utane', '२७ फेब्रुवारी', 'सायं ६:००', 'सायं ७:००', '2027-02-27T18:00:00+05:30', '2027-02-27T19:00:00+05:30', './assets/icons/utane.png'),
+    createEvent('सुपारी साखरपुडा', 'Engagement', '२८ फेब्रुवारी', 'सकाळी ११:००', 'दुपारी १२:००', '2027-02-28T11:00:00+05:30', '2027-02-28T12:00:00+05:30', './assets/icons/betel-nut.svg'),
+    createEvent('हळदी समारंभ', 'Haldi ceremony', '२८ फेब्रुवारी', 'दुपारी १:००', 'दुपारी २:००', '2027-02-28T13:00:00+05:30', '2027-02-28T14:00:00+05:30', './assets/icons/haldi.png'),
+    createEvent('स्नेहभोजन', 'Bhojan Samarambha', '२८ फेब्रुवारी', 'दुपारी २:००', 'सायं ८:००', '2027-02-28T14:00:00+05:30', '2027-02-28T20:00:00+05:30', './assets/icons/thali.png'),
+    createEvent('✦ लग्न ✦', 'Muhurat', '२८ फेब्रुवारी', 'सायं ४:२६', 'सायं ५:२६', '2027-02-28T16:26:00+05:30', '2027-02-28T17:26:00+05:30', './assets/icons/muhurta.png'),
     // { name: 'स्वागत समारंभ', en: 'Reception', when: '१४ फेब्रुवारी, सायं ७:००' },
   ],
   // Add photos and videos to the matching story book below.

@@ -82,6 +82,44 @@ small {
   font-family: 'Tiro Devanagari Marathi', serif;
 }
 
+.event-status {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.event-status.ongoing {
+  color: #b42318;
+  background: #fff0ee;
+  animation: event-status-blink 1s steps(2, start) infinite;
+}
+
+.event-status.completed {
+  color: #166534;
+  background: #e9f8ee;
+}
+
+.event-status.upcoming {
+  color: #8a5a00;
+  background: #fff3d6;
+  border: 1px solid #e6c46a;
+}
+
+@keyframes event-status-blink {
+  to {
+    opacity: .35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-status.ongoing {
+    animation: none;
+  }
+}
+
 .lagna-card h3,
 .lagna-card p {
   color: #fff8ee;

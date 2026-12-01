@@ -9,6 +9,14 @@
         }
         <small>{{ e.en }}</small>
         <p>{{ toDevanagari(e.when) }}</p>
+        @if (eventStatus(e); as status) {
+          <span class="event-status" [class.ongoing]="status === 'ongoing'" [class.completed]="status === 'completed'">
+            {{e.name}} {{ status === 'ongoing' ?  'चालू' : 'संपन्न' }}
+          </span>
+        }
+        @else {
+          <span class="event-status upcoming">आगामी सोहळा</span>
+        }
       </div>
     </li>
   }
