@@ -40,7 +40,7 @@ export const WEDDING = {
   },
   brideInfo: {
     photo: './assets/photos/people/bride.png',
-    grandparents: 'कै. एकनाथ तळेकर यांची नात',
+    grandparents: 'कै. एकनाथ श्रीपती तळेकर यांची नात',
     parents: 'श्री. राजेंद्र एकनाथ तळेकर यांची कन्या',
     education: 'एम.कॉम.',
     profession: 'अकाउंटंट, पुणे',
