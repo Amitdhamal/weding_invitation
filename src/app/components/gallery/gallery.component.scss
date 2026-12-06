@@ -476,7 +476,9 @@ app-section-title {
   margin: 14px 0 0;
   color: #8c5944;
   font-size: 0.9rem;
+  font-weight: 700;
   text-align: center;
+  animation: media-hint-blink 1.2s ease-in-out infinite;
 }
 
 .lightbox {
@@ -545,6 +547,18 @@ app-section-title {
   50% {
     opacity: 0.78;
     box-shadow: 0 1px 3px #24140f66, 0 0 5px #ffd27a99;
+  }
+}
+
+@keyframes media-hint-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-hint {
+    animation: none;
   }
 }
 

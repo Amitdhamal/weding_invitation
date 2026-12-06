@@ -1,0 +1,37 @@
+<section class="khalita" aria-label="विवाहतिथी">
+  <app-section-title>विवाहतिथी</app-section-title>
+  <p class="intro">दिनांक आणि वेळ पाहण्यासाठी दोरी खाली ओढा.</p>
+
+  <div class="pull-reveal" [class.dragging]="isDragging" [class.done]="isRevealed">
+    <div class="rod" aria-hidden="true"></div>
+    <div class="paper" [style.height.px]="pullHeight" [class.dragging]="isDragging">
+      <div class="paper-content" [attr.aria-hidden]="!isRevealed" [attr.inert]="isRevealed ? null : ''">
+        <span class="weekday">{{ weekday }}</span>
+        <span class="day">{{ day }}</span>
+        <span class="month">{{ month }}</span>
+        <span class="year">{{ year }}</span>
+        <span class="time-label">वेळ</span>
+        <time class="time" [attr.datetime]="dateTime">{{ time }}</time>
+      </div>
+    </div>
+    <div class="rod bottom-rod" aria-hidden="true"></div>
+    <button
+      class="tassel"
+      type="button"
+      [style.top.px]="tasselTop"
+      [disabled]="isRevealed"
+      [attr.aria-label]="isRevealed ? 'लग्नाची तारीख आणि वेळ उघडली आहे' : 'तारीख आणि वेळ पाहण्यासाठी खाली ओढा'"
+      (pointerdown)="startPull($event)"
+      (pointermove)="movePull($event)"
+      (pointerup)="endPull($event)"
+      (pointercancel)="cancelPull($event)"
+      (click)="handleClick()"
+      (keydown)="handleKeydown($event)"
+    >
+      <span class="tassel-string" aria-hidden="true"></span>
+      <span class="tassel-knot" aria-hidden="true"></span>
+      <span class="tassel-fringe" aria-hidden="true"></span>
+    </button>
+    <p class="pull-hint" [class.hidden]="isRevealed">खाली ओढा</p>
+  </div>
+</section>

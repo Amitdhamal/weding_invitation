@@ -1,0 +1,220 @@
+:host {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.intro {
+  margin: -10px auto 26px;
+  color: var(--deep);
+  text-align: center;
+}
+
+.pull-reveal {
+  position: relative;
+  width: min(84vw, 330px);
+  margin: 34px auto 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rod {
+  position: relative;
+  z-index: 3;
+  height: 18px;
+  border: 1px solid #e8c66d;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #9f6b22, #f3d37e 18%, #d4a842 52%, #f5df9e 80%, #93601f);
+  box-shadow: 0 4px 10px -4px #3a1d1273, inset 0 2px 0 #ffffff66;
+}
+
+.rod::before,
+.rod::after {
+  position: absolute;
+  top: -5px;
+  width: 16px;
+  height: 28px;
+  border: 1px solid #e8c66d;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #9f6b22, #f3d37e, #93601f);
+  content: '';
+}
+
+.rod::before {
+  left: -8px;
+}
+
+.rod::after {
+  right: -8px;
+}
+
+.paper {
+  position: relative;
+  height: 0;
+  margin: 0 10px;
+  overflow: hidden;
+  background: #fffdf8;
+  box-shadow: inset 0 10px 14px -10px #3a1d1240, inset 0 -10px 14px -10px #3a1d1240;
+  transition: height 1.4s ease-out;
+}
+
+.paper.dragging {
+  transition: none;
+}
+
+.paper-content {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c99a2e80;
+  border-radius: 4px;
+  color: var(--maroon);
+  text-align: center;
+}
+
+.weekday,
+.year,
+.time-label {
+  color: var(--deep);
+  font-size: .78rem;
+  letter-spacing: .12em;
+}
+
+.day {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 4.5rem;
+  line-height: 1.05;
+}
+
+.month {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.year {
+  margin-top: 5px;
+  color: var(--maroon);
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.time-label {
+  margin-top: 12px;
+}
+
+.time {
+  color: var(--maroon);
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.bottom-rod {
+  transition: transform 1.4s ease-out;
+}
+
+.tassel {
+  position: absolute;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  width: 46px;
+  height: 96px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  transform: translateX(-50%);
+  transition: top 1.4s ease-out;
+}
+
+.tassel:active,
+.pull-reveal.dragging .tassel {
+  cursor: grabbing;
+}
+
+.pull-reveal.dragging .tassel {
+  transition: none;
+}
+
+.tassel:focus-visible {
+  outline: 3px solid var(--maroon);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.tassel:disabled {
+  cursor: default;
+}
+
+.tassel-string {
+  width: 2px;
+  height: 40px;
+  background: var(--gold);
+}
+
+.tassel-knot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #f5d989;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 1px 3px #3a1d1244;
+}
+
+.tassel-fringe {
+  width: 20px;
+  height: 34px;
+  border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(90deg, var(--maroon) 0 2px, transparent 2px 4px);
+  transform-origin: top center;
+  animation: tassel-sway 2.6s ease-in-out infinite;
+}
+
+.pull-hint {
+  margin: 116px 0 0;
+  color: var(--deep);
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-align: center;
+  transition: opacity 350ms ease;
+}
+
+.pull-hint.hidden {
+  opacity: 0;
+}
+
+@keyframes tassel-sway {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 36px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .bottom-rod,
+  .pull-hint,
+  .tassel {
+    transition: none;
+  }
+
+  .tassel-fringe {
+    animation: none;
+  }
+}
