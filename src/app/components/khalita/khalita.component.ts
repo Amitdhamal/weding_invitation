@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { WEDDING } from '../../config';
 import { SectionTitleComponent } from '../section-title/section-title.component';
 
@@ -13,6 +13,8 @@ const PULL_THRESHOLD = REVEAL_HEIGHT * 0.35;
   styleUrls: ['./khalita.component.scss'],
 })
 export class KhalitaComponent {
+  @ViewChild('khalitaSection') private khalitaSection?: ElementRef<HTMLElement>;
+
   readonly dateTime = WEDDING.date;
   private readonly weddingDate = new Date(WEDDING.date);
   readonly weekday = this.formatDate({ weekday: 'long' });
@@ -118,6 +120,16 @@ export class KhalitaComponent {
     this.isDragging = false;
     this.pointerId = null;
     this.setPullHeight(REVEAL_HEIGHT);
+
+    const section = this.khalitaSection?.nativeElement;
+    if (section) {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      requestAnimationFrame(() => {
+        const { top, height } = section.getBoundingClientRect();
+        const centeredTop = window.scrollY + top - (window.innerHeight - height) / 2;
+        window.scrollTo({ top: Math.max(0, centeredTop + 40), behavior });
+      });
+    }
   }
 
   private formatDate(options: Intl.DateTimeFormatOptions): string {

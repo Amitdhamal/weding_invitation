@@ -134,7 +134,7 @@
   background: transparent;
   cursor: grab;
   touch-action: none;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(15px);
   transition: top 1.4s ease-out;
 }
 
@@ -190,8 +190,15 @@
   transition: opacity 350ms ease;
 }
 
-.pull-hint.hidden {
-  opacity: 0;
+.scroll-hint {
+  font-weight: 700;
+  animation: scroll-hint-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes scroll-hint-blink {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 @keyframes tassel-sway {
@@ -212,6 +219,10 @@
   .pull-hint,
   .tassel {
     transition: none;
+  }
+
+  .scroll-hint {
+    animation: none;
   }
 
   .tassel-fringe {

@@ -1,4 +1,4 @@
-<section class="khalita" aria-label="विवाहतिथी">
+<section #khalitaSection class="khalita" aria-label="विवाहतिथी">
   <app-section-title>विवाहतिथी</app-section-title>
   <p class="intro">दिनांक आणि वेळ पाहण्यासाठी दोरी खाली ओढा.</p>
 
@@ -15,23 +15,26 @@
       </div>
     </div>
     <div class="rod bottom-rod" aria-hidden="true"></div>
-    <button
-      class="tassel"
-      type="button"
-      [style.top.px]="tasselTop"
-      [disabled]="isRevealed"
-      [attr.aria-label]="isRevealed ? 'लग्नाची तारीख आणि वेळ उघडली आहे' : 'तारीख आणि वेळ पाहण्यासाठी खाली ओढा'"
-      (pointerdown)="startPull($event)"
-      (pointermove)="movePull($event)"
-      (pointerup)="endPull($event)"
-      (pointercancel)="cancelPull($event)"
-      (click)="handleClick()"
-      (keydown)="handleKeydown($event)"
-    >
-      <span class="tassel-string" aria-hidden="true"></span>
-      <span class="tassel-knot" aria-hidden="true"></span>
-      <span class="tassel-fringe" aria-hidden="true"></span>
-    </button>
-    <p class="pull-hint" [class.hidden]="isRevealed">खाली ओढा</p>
+    @if (!isRevealed) {
+      <button
+        class="tassel"
+        type="button"
+        [style.top.px]="tasselTop"
+        [attr.aria-label]="'तारीख आणि वेळ पाहण्यासाठी खाली ओढा'"
+        (pointerdown)="startPull($event)"
+        (pointermove)="movePull($event)"
+        (pointerup)="endPull($event)"
+        (pointercancel)="cancelPull($event)"
+        (click)="handleClick()"
+        (keydown)="handleKeydown($event)"
+      >
+        <span class="tassel-string" aria-hidden="true"></span>
+        <span class="tassel-knot" aria-hidden="true"></span>
+        <span class="tassel-fringe" aria-hidden="true"></span>
+      </button>
+      <p class="pull-hint">खाली ओढा</p>
+    } @else {
+      <p class="pull-hint scroll-hint" style="margin-top: 15px !important;" aria-live="polite">आता खाली स्क्रोल करा</p>
+    }
   </div>
 </section>
