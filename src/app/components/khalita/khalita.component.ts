@@ -127,7 +127,7 @@ export class KhalitaComponent {
       requestAnimationFrame(() => {
         const { top, height } = section.getBoundingClientRect();
         const centeredTop = window.scrollY + top - (window.innerHeight - height) / 2;
-        window.scrollTo({ top: Math.max(0, centeredTop + 40), behavior });
+        window.scrollTo({ top: Math.max(0, centeredTop + 110), behavior });
       });
     }
   }
