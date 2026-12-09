@@ -229,7 +229,8 @@ app-section-title {
   box-shadow: inset 12px 0 18px #3b271c66, inset 0 0 0 8px #53361f, inset 0 0 0 10px #d6aa5966;
 }
 
-.closed-cover.opening {
+.closed-cover.opening,
+.closed-cover.closing {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -237,7 +238,14 @@ app-section-title {
   width: calc(50% - 14px);
   aspect-ratio: auto;
   transform-origin: left center;
+}
+
+.closed-cover.opening {
   animation: open-cover 720ms cubic-bezier(.58, .02, .38, 1) forwards;
+}
+
+.closed-cover.closing {
+  animation: close-cover 720ms cubic-bezier(.58, .02, .38, 1) forwards;
 }
 
 .cover-kicker,
@@ -537,6 +545,12 @@ app-section-title {
   100% { transform: rotateY(-180deg); opacity: 0; }
 }
 
+@keyframes close-cover {
+  0% { transform: rotateY(-180deg); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: rotateY(0); opacity: 1; }
+}
+
 @keyframes new-badge-pulse {
   0%,
   100% {
@@ -617,7 +631,8 @@ app-section-title {
     width: 100%;
   }
 
-  .closed-cover.opening {
+  .closed-cover.opening,
+  .closed-cover.closing {
     top: 8px;
     right: 8px;
     bottom: 36px;
@@ -691,6 +706,11 @@ app-section-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .closed-cover.opening,
+  .closed-cover.closing {
+    animation-duration: 1ms;
+  }
+
   .turning-page.forward,
   .turning-page.backward {
     animation-duration: 1ms;

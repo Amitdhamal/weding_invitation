@@ -173,7 +173,7 @@ export class KhalitaComponent {
             ? 'दुपारी'
             : 'सायंकाळी';
     const displayHour = hour % 12 || 12;
-    return `${period} ${this.toDevanagari(String(displayHour))}:${this.toDevanagari(minutePart)}`;
+    return `${period} ${this.toDevanagari(String(displayHour))}:${this.toDevanagari(minutePart)} वा.`;
   }
 
   private toDevanagari(value: string): string {

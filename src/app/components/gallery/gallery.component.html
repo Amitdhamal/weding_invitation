@@ -21,7 +21,7 @@
   </section>
   <p class="shelf-hint"><b>आठवणी पाहण्यासाठी पुस्तक निवडा</b></p>
 } @else {
-  <button class="shelf-back" type="button" [disabled]="isOpening || flipDirection !== 0"
+  <button class="shelf-back" type="button" [disabled]="isOpening || isClosing || flipDirection !== 0"
     (click)="returnToShelf()">← पुस्तकांच्या कपाटात परत</button>
 
 <ng-template #pageContent let-item let-alt="alt" let-showPlay="showPlay">
@@ -37,7 +37,7 @@
 
 @if (media.length) {
   <div class="album" [attr.aria-label]="selectedAlbum.title + ' फोटोबुक'">
-    @if (isOpen) {
+    @if (isOpen && !isClosing) {
       <button class="arrow prev" type="button" aria-label="मागील पान"
         [disabled]="currentIndex === 0 || flipDirection !== 0" (click)="turnPage(-1)">
         <span class="chevron left" aria-hidden="true"></span>
@@ -90,17 +90,19 @@
           </div>
         }
 
-        @if (isOpen) {
+        @if (isOpen && !isClosing) {
           <button class="close-book" type="button" [disabled]="flipDirection !== 0"
             (click)="closeAlbum()">पुस्तक बंद करा</button>
         }
       }
 
-      @if (!isOpen) {
+      @if (!isOpen || isClosing) {
         <button class="closed-cover" [class.opening]="isOpening"
+          [class.closing]="isClosing"
           [class.amber-cover]="selectedAlbum.coverTone === 'amber'" type="button"
-          [disabled]="isOpening" (click)="openAlbum()" (animationend)="finishOpening()"
-          [attr.aria-hidden]="isOpening ? 'true' : null" aria-label="फोटोबुक उघडा">
+          [disabled]="isOpening || isClosing"
+          (click)="openAlbum()" (animationend)="isClosing ? finishClosing() : finishOpening()"
+          [attr.aria-hidden]="isOpening || isClosing ? 'true' : null" aria-label="फोटोबुक उघडा">
           <span class="cover-kicker">{{ w.bride }} आणि {{ w.groom }}</span>
           <span class="cover-title">{{ selectedAlbum.title }}</span>
           <span class="cover-subtitle">{{ selectedAlbum.subtitle }}</span>
@@ -109,14 +111,14 @@
       }
     </div>
 
-    @if (isOpen) {
+    @if (isOpen && !isClosing) {
       <button class="arrow next" type="button" aria-label="पुढील पान"
         [disabled]="currentIndex === media.length - 1 || flipDirection !== 0" (click)="turnPage(1)">
         <span class="chevron right" aria-hidden="true"></span>
       </button>
     }
   </div>
-  @if (isOpen) {
+  @if (isOpen && !isClosing) {
     <p class="media-hint">फोटो मोठा करण्यासाठी फोटोवर स्पर्श करा</p>
   }
 } @else {

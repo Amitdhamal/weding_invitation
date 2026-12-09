@@ -33,11 +33,13 @@ export class GalleryComponent {
   selectedMedia: GalleryMedia | null = null;
   isOpen = false;
   isOpening = false;
+  isClosing = false;
   currentIndex = 0;
   flipDirection: -1 | 0 | 1 = 0;
   private flipTargetIndex = 0;
   private flipTimer?: ReturnType<typeof setTimeout>;
   private openingTimer?: ReturnType<typeof setTimeout>;
+  private closingTimer?: ReturnType<typeof setTimeout>;
   private returnFocus?: HTMLButtonElement;
 
   get media(): GalleryMedia[] {
@@ -94,8 +96,11 @@ export class GalleryComponent {
 
   returnToShelf() {
     if (this.openingTimer !== undefined) clearTimeout(this.openingTimer);
+    if (this.closingTimer !== undefined) clearTimeout(this.closingTimer);
     this.openingTimer = undefined;
+    this.closingTimer = undefined;
     this.isOpening = false;
+    this.isClosing = false;
     this.isOpen = false;
     this.selectedAlbum = null;
     this.scrollToGallery();
@@ -121,7 +126,17 @@ export class GalleryComponent {
   }
 
   closeAlbum() {
-    if (this.flipDirection === 0) this.isOpen = false;
+    if (this.flipDirection !== 0 || this.isClosing) return;
+    this.isClosing = true;
+    this.closingTimer = setTimeout(() => this.finishClosing(), 760);
+  }
+
+  finishClosing() {
+    if (!this.isClosing) return;
+    if (this.closingTimer !== undefined) clearTimeout(this.closingTimer);
+    this.closingTimer = undefined;
+    this.isClosing = false;
+    this.isOpen = false;
   }
 
   turnPage(direction: -1 | 1) {
