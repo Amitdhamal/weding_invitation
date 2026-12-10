@@ -2,7 +2,7 @@
 <ol>
   @for (e of w.events; track e.en) {
     <li>
-      <div class="card" [class.lagna-card]="e.name === '✦ लग्न ✦'">
+      <div class="card" [class.lagna-card]="e.name === 'लग्न '">
         <h3>{{ e.name }}</h3>
         @if (e.image) {
           <img class="event-icon" [src]="e.image" [alt]="e.name">

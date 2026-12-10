@@ -3,12 +3,24 @@
   @for (person of contactPeople; track person.name) {
     <li>
       @if (person.phone) {
-        <a class="contact-card" [href]="'tel:' + person.phone"
-          [attr.aria-label]="person.name + ' यांना कॉल करण्यासाठी टॅप करा'">
+        <div class="contact-card">
           <strong>{{ person.name }}</strong>
           <span class="phone-number">{{ person.phone }}</span>
-          <span class="call-action">कॉल करण्यासाठी येथे टॅप करा</span>
-        </a>
+          <div class="contact-actions">
+            <a class="contact-action call-action" [href]="'tel:' + person.phone"
+              [attr.aria-label]="person.name + ' यांना कॉल करण्यासाठी टॅप करा'">
+              कॉल करा
+            </a>
+            <a class="contact-action whatsapp-action"
+              [href]="whatsappHref(person.phone)"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="person.name + 'Whatsapp वर चॅट करण्यासाठी टॅप करा'">
+              <img class="whatsapp-icon" src="./assets/icons/whatsapp.png" alt="" aria-hidden="true">
+              व्हॉट्सॲपवर चॅट करा
+            </a>
+          </div>
+        </div>
       } @else {
         <div class="contact-card">
           <strong>{{ person.name }}</strong>

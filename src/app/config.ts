@@ -54,7 +54,9 @@ export const WEDDING = {
   liveStreamUrl: '', // Optional YouTube video/live URL (watch, live, youtu.be, or embed); blank shows a placeholder.
   rsvpWhatsApp: '918379993629',              // country code + number, no +
   contactPeople: [
-    { name: 'कु. गोविंद राजेंद्र तळेकर.', phone: '7709325269' },
+    { name: 'कु. श्रीनिवास राजेंद्र तळेकर.', phone: '7709325269' },
+    { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
+    { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
     { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
   ],
   events: [
@@ -62,7 +64,7 @@ export const WEDDING = {
     createEvent('सुपारी साखरपुडा', 'Engagement', '२८ फेब्रुवारी', 'सकाळी ११:००', 'दुपारी १२:००', '2027-02-28T11:00:00+05:30', '2027-02-28T12:00:00+05:30', './assets/icons/betel-nut.svg'),
     createEvent('हळदी समारंभ', 'Haldi ceremony', '२८ फेब्रुवारी', 'दुपारी १:००', 'दुपारी २:००', '2027-02-28T13:00:00+05:30', '2027-02-28T14:00:00+05:30', './assets/icons/haldi.png'),
     createEvent('स्नेहभोजन', 'Bhojan Samarambha', '२८ फेब्रुवारी', 'दुपारी २:००', 'सायं ८:००', '2027-02-28T14:00:00+05:30', '2027-02-28T20:00:00+05:30', './assets/icons/thali.png'),
-    createEvent('✦ लग्न ✦', 'Muhurat', '२८ फेब्रुवारी', 'सायं ४:२६', 'सायं ५:२६', '2027-02-28T16:26:00+05:30', '2027-02-28T17:26:00+05:30', './assets/icons/muhurta.png'),
+    createEvent('लग्न ', 'Muhurat', '२८ फेब्रुवारी', 'सायं ४:२६', 'सायं ५:२६', '2027-02-28T16:26:00+05:30', '2027-02-28T17:26:00+05:30', './assets/icons/muhurta.png'),
     // { name: 'स्वागत समारंभ', en: 'Reception', when: '१४ फेब्रुवारी, सायं ७:००' },
   ],
   // Add photos and videos to the matching story book below.

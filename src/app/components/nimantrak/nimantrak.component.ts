@@ -11,4 +11,9 @@ import { SectionTitleComponent } from '../section-title/section-title.component'
 })
 export class NimantrakComponent {
   contactPeople = WEDDING.contactPeople;
+
+  whatsappHref(phone: string): string {
+    const digits = phone.replace(/\D/g, '');
+    return `https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`;
+  }
 }
