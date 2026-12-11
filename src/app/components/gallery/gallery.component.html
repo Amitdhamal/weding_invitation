@@ -47,7 +47,7 @@
     <div class="book" [class.closed]="!isOpen && !isOpening"
       [class.open]="isOpen" [class.opening]="isOpening">
       @if (isOpen || isOpening) {
-        <div class="spread">
+        <div class="spread" (pointerdown)="startPageSwipe($event)" (pointercancel)="cancelPageSwipe()">
           <div class="page left-page">
             @if (leftMedia) {
               <button class="media-trigger" type="button" [disabled]="flipDirection !== 0"

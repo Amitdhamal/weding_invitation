@@ -39,6 +39,13 @@ export class GalleryComponent {
   private flipTimer?: ReturnType<typeof setTimeout>;
   private openingTimer?: ReturnType<typeof setTimeout>;
   private returnFocus?: HTMLButtonElement;
+  private pageSwipe?: {
+    pointerId: number;
+    startX: number;
+    startY: number;
+    mediaTrigger: HTMLButtonElement | null;
+  };
+  private suppressedClickTrigger?: HTMLButtonElement;
 
   get media(): GalleryMedia[] {
     return this.selectedAlbum?.media ?? [];
@@ -135,6 +142,46 @@ export class GalleryComponent {
     this.flipTimer = setTimeout(() => this.finishFlip(), 800);
   }
 
+  startPageSwipe(event: PointerEvent) {
+    if (!this.isOpen || this.flipDirection !== 0 || !event.isPrimary || event.button !== 0) return;
+
+    const target = event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>('.media-trigger')
+      : null;
+    this.pageSwipe = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      mediaTrigger: target,
+    };
+  }
+
+  @HostListener('document:pointerup', ['$event'])
+  finishPageSwipe(event: PointerEvent) {
+    const swipe = this.pageSwipe;
+    this.pageSwipe = undefined;
+    if (!swipe || event.pointerId !== swipe.pointerId || !this.isOpen || this.flipDirection !== 0) return;
+
+    const deltaX = event.clientX - swipe.startX;
+    const deltaY = event.clientY - swipe.startY;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    if (swipe.mediaTrigger) {
+      this.suppressedClickTrigger = swipe.mediaTrigger;
+      setTimeout(() => {
+        if (this.suppressedClickTrigger === swipe.mediaTrigger) {
+          this.suppressedClickTrigger = undefined;
+        }
+      });
+    }
+
+    this.turnPage(deltaX < 0 ? 1 : -1);
+  }
+
+  cancelPageSwipe() {
+    this.pageSwipe = undefined;
+  }
+
   finishFlip() {
     if (this.flipDirection === 0) return;
     if (this.flipTimer !== undefined) clearTimeout(this.flipTimer);
@@ -144,6 +191,10 @@ export class GalleryComponent {
   }
 
   openMedia(media: GalleryMedia, trigger: HTMLButtonElement) {
+    if (this.suppressedClickTrigger === trigger) {
+      this.suppressedClickTrigger = undefined;
+      return;
+    }
     this.selectedMedia = media;
     this.returnFocus = trigger;
   }

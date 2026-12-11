@@ -17,7 +17,7 @@ export class MapCardComponent implements OnInit {
   calUrl = (() => {
     const f = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
     const s = new Date(WEDDING.date), e = new Date(s.getTime() + 3 * 3600e3);
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${WEDDING.groomEn} & ${WEDDING.brideEn} Wedding`)}&dates=${f(s)}/${f(e)}&location=${encodeURIComponent(WEDDING.venue + ', ' + WEDDING.address)}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${WEDDING.brideEn} & ${WEDDING.groomEn} Wedding`)}&dates=${f(s)}/${f(e)}&location=${encodeURIComponent(WEDDING.venue + ', ' + WEDDING.address)}`;
   })();
 
   async ngOnInit() {
