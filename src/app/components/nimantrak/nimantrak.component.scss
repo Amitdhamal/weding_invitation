@@ -105,6 +105,14 @@ strong {
   }
 }
 
+@media (width > 600px) {
+  .contacts > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 14px) / 2);
+    justify-self: center;
+  }
+}
+
 @media (max-width: 600px) {
   :host {
     padding: 16px 14px 40px;

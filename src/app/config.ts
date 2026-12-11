@@ -26,13 +26,13 @@ export const WEDDING = {
   groomEn: 'Rohan',
   brideEn: 'Tanuja',
   groomParents: 'कै. राजेंद्र बाजीराव यादव',
-  brideParents: 'श्री. राजेंद्र एकनाथ तळेकर',
+  brideParents: 'सौ. उज्ज्वला व श्री. राजेंद्र एकनाथ तळेकर',
   date: '2027-02-28T16:26:00+05:30',       // Muhurat date & time
   groomInfo: {
     photo: './assets/photos/people/groom.jpeg',
     // photo: 'assets/people/groom.jpg',
     grandparents: 'कै. बाजीराव धोंडिबा यादव यांचा नातू',
-    parents: 'कै. राजेंद्र बाजीराव यादव यांचे सुपुत्र',
+    parents: 'श्रीमती विजया व कै. राजेंद्र बाजीराव यादव यांचे सुपुत्र',
     education: 'बी.ई. (संगणक अभियांत्रिकी)',
     profession: 'मुंबई पोलीस, मुंबई',
     about: 'शांत, मनमिळावू आणि कुटुंबवत्सल. प्रवास, क्रिकेट आणि संगीताची आवड.',
@@ -41,7 +41,7 @@ export const WEDDING = {
   brideInfo: {
     photo: './assets/photos/people/bride.jpg',
     grandparents: 'कै. एकनाथ श्रीपती तळेकर पाटील यांची नात',
-    parents: 'श्री. राजेंद्र एकनाथ तळेकर पाटील यांची कन्या',
+    parents: 'सौ. उज्ज्वला व श्री. राजेंद्र एकनाथ तळेकर पाटील यांची कन्या',
     education: 'एम.कॉम.',
     profession: 'अकाउंटंट, पुणे',
     about: 'हसतमुख, जिद्दी आणि कलाप्रेमी. चित्रकला, नृत्य आणि वाचनाची आवड.',
@@ -54,13 +54,13 @@ export const WEDDING = {
   liveStreamUrl: '', // Optional YouTube video/live URL (watch, live, youtu.be, or embed); blank shows a placeholder.
   rsvpWhatsApp: '918379993629',              // country code + number, no +
   contactPeople: [
-    { name: 'कु. श्रीनिवास राजेंद्र तळेकर.', phone: '7709325269' },
-    { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
-    { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
-    { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629' },
+    { name: 'श्री. गणेश दत्ताराम तळेकर (पाटील).', phone: '9004221059', iswhatapp: true },
+    { name: 'सागर रामचंद्र तळेकर (पाटील).', phone: '9370898719', iswhatapp: false },
+    { name: 'कु. श्रीनिवास (गोविंद) राजेंद्र तळेकर (पाटील).', phone: '7709325269', iswhatapp: true },
+    // { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629', iswhatapp: true },
   ],
   events: [
-    createEvent('उटणे कार्यक्रम', 'Utane', '२७ फेब्रुवारी', 'सायं ६:००', 'सायं ७:००', '2027-02-27T18:00:00+05:30', '2027-02-27T19:00:00+05:30', './assets/icons/utane.png'),
+    // createEvent('उटणे कार्यक्रम', 'Utane', '२७ फेब्रुवारी', 'सायं ६:००', 'सायं ७:००', '2027-02-27T18:00:00+05:30', '2027-02-27T19:00:00+05:30', './assets/icons/utane.png'),
     createEvent('सुपारी साखरपुडा', 'Engagement', '२८ फेब्रुवारी', 'सकाळी ११:००', 'दुपारी १२:००', '2027-02-28T11:00:00+05:30', '2027-02-28T12:00:00+05:30', './assets/icons/betel-nut.svg'),
     createEvent('हळदी समारंभ', 'Haldi ceremony', '२८ फेब्रुवारी', 'दुपारी १:००', 'दुपारी २:००', '2027-02-28T13:00:00+05:30', '2027-02-28T14:00:00+05:30', './assets/icons/haldi.png'),
     createEvent('स्नेहभोजन', 'Bhojan Samarambha', '२८ फेब्रुवारी', 'दुपारी २:००', 'सायं ८:००', '2027-02-28T14:00:00+05:30', '2027-02-28T20:00:00+05:30', './assets/icons/thali.png'),
