@@ -31,7 +31,7 @@ export const WEDDING = {
   groomInfo: {
     photo: './assets/photos/people/groom.jpeg',
     // photo: 'assets/people/groom.jpg',
-    grandparents: 'कै.बाजीराव धोंडिबा यादव यांचा नातू',
+    grandparents: 'कै. बाजीराव धोंडिबा यादव यांचा नातू',
     parents: 'कै. राजेंद्र बाजीराव यादव यांचे सुपुत्र',
     education: 'बी.ई. (संगणक अभियांत्रिकी)',
     profession: 'मुंबई पोलीस, मुंबई',
@@ -41,7 +41,7 @@ export const WEDDING = {
   brideInfo: {
     photo: './assets/photos/people/bride.jpg',
     grandparents: 'कै. एकनाथ श्रीपती तळेकर पाटील यांची नात',
-    parents: 'श्री. राजेंद्र एकनाथ तळेकर यांची कन्या',
+    parents: 'श्री. राजेंद्र एकनाथ तळेकर पाटील यांची कन्या',
     education: 'एम.कॉम.',
     profession: 'अकाउंटंट, पुणे',
     about: 'हसतमुख, जिद्दी आणि कलाप्रेमी. चित्रकला, नृत्य आणि वाचनाची आवड.',
