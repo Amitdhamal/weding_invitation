@@ -294,6 +294,7 @@ app-section-title {
   background: #d7c3a7;
   box-shadow: 0 0 12px #3a1d121f;
   touch-action: pan-y;
+  user-select: none;
 }
 
 .page {
@@ -342,6 +343,10 @@ app-section-title {
   background: linear-gradient(150deg, #ffd9a8, #f6b27a);
 }
 
+.media-trigger img {
+  -webkit-user-drag: none;
+}
+
 .page-number {
   position: absolute;
   right: 20px;
@@ -373,6 +378,29 @@ app-section-title {
   left: 14px;
   transform-origin: right center;
   animation: turn-backward 720ms cubic-bezier(.58, .02, .38, 1) forwards;
+}
+
+.turning-page.dragging {
+  animation: none;
+  transition: none;
+}
+
+.turning-page.settling.forward {
+  transform: rotateY(-180deg);
+  animation: none;
+  transition: transform 280ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.turning-page.settling.backward {
+  transform: rotateY(180deg);
+  animation: none;
+  transition: transform 280ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.turning-page.reverting {
+  transform: rotateY(0);
+  animation: none;
+  transition: transform 220ms ease-out;
 }
 
 .page-face {

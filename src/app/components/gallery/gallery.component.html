@@ -31,7 +31,7 @@
       <span class="play-icon" aria-hidden="true"></span>
     }
   } @else {
-    <img [src]="item.src" [alt]="alt" (error)="hide($event)">
+    <img [src]="item.src" [alt]="alt" draggable="false" (error)="hide($event)">
   }
 </ng-template>
 
@@ -76,7 +76,10 @@
 
         @if (isOpen && flipDirection !== 0) {
           <div class="turning-page" [class.forward]="flipDirection === 1"
-            [class.backward]="flipDirection === -1" (animationend)="finishFlip()">
+            [class.backward]="flipDirection === -1" [class.dragging]="isDraggingPage"
+            [class.settling]="isSettlingPage" [class.reverting]="isRevertingPage"
+            [style.transform]="isDraggingPage ? pageDragTransform : null"
+            (animationend)="finishFlip()" (transitionend)="finishDragTransition($event)">
             <div class="page-face front">
               <ng-container [ngTemplateOutlet]="pageContent"
                 [ngTemplateOutletContext]="{ $implicit: flipFrontMedia, alt: '', showPlay: false }">

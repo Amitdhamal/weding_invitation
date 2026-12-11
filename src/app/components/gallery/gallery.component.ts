@@ -35,6 +35,10 @@ export class GalleryComponent {
   isOpening = false;
   currentIndex = 0;
   flipDirection: -1 | 0 | 1 = 0;
+  isDraggingPage = false;
+  isSettlingPage = false;
+  isRevertingPage = false;
+  pageDragAngle = 0;
   private flipTargetIndex = 0;
   private flipTimer?: ReturnType<typeof setTimeout>;
   private openingTimer?: ReturnType<typeof setTimeout>;
@@ -43,9 +47,14 @@ export class GalleryComponent {
     pointerId: number;
     startX: number;
     startY: number;
+    pageWidth: number;
     mediaTrigger: HTMLButtonElement | null;
   };
   private suppressedClickTrigger?: HTMLButtonElement;
+
+  get pageDragTransform(): string {
+    return `rotateY(${this.pageDragAngle}deg)`;
+  }
 
   get media(): GalleryMedia[] {
     return this.selectedAlbum?.media ?? [];
@@ -139,6 +148,9 @@ export class GalleryComponent {
 
     this.flipTargetIndex = targetIndex;
     this.flipDirection = direction;
+    this.isDraggingPage = false;
+    this.isSettlingPage = false;
+    this.isRevertingPage = false;
     this.flipTimer = setTimeout(() => this.finishFlip(), 800);
   }
 
@@ -148,38 +160,99 @@ export class GalleryComponent {
     const target = event.target instanceof Element
       ? event.target.closest<HTMLButtonElement>('.media-trigger')
       : null;
+    const spread = event.currentTarget as HTMLElement;
     this.pageSwipe = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      pageWidth: Math.max(spread.clientWidth / 2, 1),
       mediaTrigger: target,
     };
+  }
+
+  @HostListener('document:pointermove', ['$event'])
+  updatePageSwipe(event: PointerEvent) {
+    const swipe = this.pageSwipe;
+    if (!swipe || event.pointerId !== swipe.pointerId || !this.isOpen) return;
+
+    const deltaX = event.clientX - swipe.startX;
+    const deltaY = event.clientY - swipe.startY;
+    if (!this.isDraggingPage) {
+      if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+      const direction = deltaX < 0 ? 1 : -1;
+      if (this.flipDirection !== 0) return;
+      const targetIndex = this.currentIndex + direction;
+      if (targetIndex < 0 || targetIndex >= this.media.length) return;
+
+      this.flipTargetIndex = targetIndex;
+      this.flipDirection = direction;
+      this.isDraggingPage = true;
+      this.isSettlingPage = false;
+      this.isRevertingPage = false;
+    }
+
+    const distance = this.flipDirection === 1 ? Math.max(-deltaX, 0) : Math.max(deltaX, 0);
+    const progress = Math.min(distance / swipe.pageWidth, 1);
+    this.pageDragAngle = (this.flipDirection === 1 ? -1 : 1) * 180 * progress;
+    event.preventDefault();
   }
 
   @HostListener('document:pointerup', ['$event'])
   finishPageSwipe(event: PointerEvent) {
     const swipe = this.pageSwipe;
+    if (!swipe || event.pointerId !== swipe.pointerId) return;
+
+    this.updatePageSwipe(event);
     this.pageSwipe = undefined;
-    if (!swipe || event.pointerId !== swipe.pointerId || !this.isOpen || this.flipDirection !== 0) return;
+    if (!this.isDraggingPage) return;
 
-    const deltaX = event.clientX - swipe.startX;
-    const deltaY = event.clientY - swipe.startY;
-    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
-
-    if (swipe.mediaTrigger) {
-      this.suppressedClickTrigger = swipe.mediaTrigger;
-      setTimeout(() => {
-        if (this.suppressedClickTrigger === swipe.mediaTrigger) {
-          this.suppressedClickTrigger = undefined;
-        }
-      });
+    if (Math.abs(this.pageDragAngle) >= 50) {
+      this.isDraggingPage = false;
+      this.isSettlingPage = true;
+      this.isRevertingPage = false;
+      if (swipe.mediaTrigger) {
+        this.suppressedClickTrigger = swipe.mediaTrigger;
+        setTimeout(() => {
+          if (this.suppressedClickTrigger === swipe.mediaTrigger) {
+            this.suppressedClickTrigger = undefined;
+          }
+        });
+      }
+      this.flipTimer = setTimeout(() => this.finishFlip(), 360);
+      return;
     }
 
-    this.turnPage(deltaX < 0 ? 1 : -1);
+    this.isDraggingPage = false;
+    this.isSettlingPage = false;
+    this.isRevertingPage = true;
+    this.flipTimer = setTimeout(() => this.resetPageTurn(), 360);
   }
 
   cancelPageSwipe() {
     this.pageSwipe = undefined;
+    if (this.isDraggingPage) {
+      this.isDraggingPage = false;
+      this.isSettlingPage = false;
+      this.isRevertingPage = true;
+      this.flipTimer = setTimeout(() => this.resetPageTurn(), 360);
+    }
+  }
+
+  finishDragTransition(event: TransitionEvent) {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform') return;
+    if (this.isSettlingPage) this.finishFlip();
+    else if (this.isRevertingPage) this.resetPageTurn();
+  }
+
+  private resetPageTurn() {
+    if (this.flipTimer !== undefined) clearTimeout(this.flipTimer);
+    this.flipTimer = undefined;
+    this.flipDirection = 0;
+    this.flipTargetIndex = this.currentIndex;
+    this.isDraggingPage = false;
+    this.isSettlingPage = false;
+    this.isRevertingPage = false;
+    this.pageDragAngle = 0;
   }
 
   finishFlip() {
@@ -187,7 +260,7 @@ export class GalleryComponent {
     if (this.flipTimer !== undefined) clearTimeout(this.flipTimer);
     this.flipTimer = undefined;
     this.currentIndex = this.flipTargetIndex;
-    this.flipDirection = 0;
+    this.resetPageTurn();
   }
 
   openMedia(media: GalleryMedia, trigger: HTMLButtonElement) {
