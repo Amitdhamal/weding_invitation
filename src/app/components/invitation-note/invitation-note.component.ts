@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
 import { WEDDING } from '../../config';
-import { SacredComponent } from '../sacred/sacred.component';
 import { FeatherComponent } from '../feather/feather.component';
 @Component({
-  selector: 'app-invitation-note', standalone: true, imports: [SacredComponent, FeatherComponent],
+  selector: 'app-invitation-note', standalone: true, imports: [FeatherComponent],
   templateUrl: './invitation-note.component.html',
   styleUrls: ['./invitation-note.component.scss'],
 })

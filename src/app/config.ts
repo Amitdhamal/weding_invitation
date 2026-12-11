@@ -29,7 +29,7 @@ export const WEDDING = {
   brideParents: 'श्री. राजेंद्र एकनाथ तळेकर',
   date: '2027-02-28T16:26:00+05:30',       // Muhurat date & time
   groomInfo: {
-    photo: './assets/photos/people/groom.png',
+    photo: './assets/photos/people/groom.jpeg',
     // photo: 'assets/people/groom.jpg',
     grandparents: 'कै.बाजीराव धोंडिबा यादव यांचा नातू',
     parents: 'कै. राजेंद्र बाजीराव यादव यांचे सुपुत्र',
@@ -39,8 +39,8 @@ export const WEDDING = {
     address: 'मु. केसुर्डी, पो. नायगाव, ता. खंडाळा, जि. सातारा.',
   },
   brideInfo: {
-    photo: './assets/photos/people/bride.png',
-    grandparents: 'कै. एकनाथ श्रीपती तळेकर यांची नात',
+    photo: './assets/photos/people/bride.jpg',
+    grandparents: 'कै. एकनाथ श्रीपती तळेकर पाटील यांची नात',
     parents: 'श्री. राजेंद्र एकनाथ तळेकर यांची कन्या',
     education: 'एम.कॉम.',
     profession: 'अकाउंटंट, पुणे',

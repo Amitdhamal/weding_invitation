@@ -24,8 +24,10 @@
   transform: scaleX(-1);
 }
 
-.d app-sacred {
+.ampersand {
+  color: var(--gold);
   font-size: 2rem;
+  line-height: 1;
 }
 
 @media (min-width: 700px) {

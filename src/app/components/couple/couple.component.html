@@ -5,6 +5,7 @@
       <div class="avatar"><span>{{ p.name[0] }}</span><img [src]="p.photo" [alt]="p.name" (error)="hide($event)"></div>
       <p class="role">{{ p.role }}</p>
       <h3><small>{{ p.prefix }}</small> {{ p.name }}</h3>
+      <p class="grandparents">{{ p.grandparents }} आणि</p>
       <p class="fam">{{ p.parents }}</p>
       <dl>
         <dt>शिक्षण</dt><dd>{{ p.education }}</dd>
@@ -14,7 +15,12 @@
       <p class="about">{{ p.about }}</p>
     </article>
     @if (i === 0) {
-      <app-sacred kind="om" class="om" aria-hidden="true" />
+      <div class="union">
+        <span class="union-mark">आणि</span>
+      </div>
     }
   }
 </div>
+<p class="invitation-copy">
+  <b>यांचा शुभविवाह सोहळा आयोजित केला आहे. आपण सहकुटुंब उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत,<br> ही नम्र विनंती.</b>
+</p>
