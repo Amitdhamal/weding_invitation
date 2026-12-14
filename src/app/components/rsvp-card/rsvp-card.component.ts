@@ -33,7 +33,8 @@ export class RsvpCardComponent implements OnInit {
   }
 
   share() {
-    const d = { title: 'शुभ विवाह', text: `${WEDDING.groomEn} & ${WEDDING.brideEn} यांच्या लग्नाचे आमंत्रण`, url: location.href };
-    navigator.share ? navigator.share(d) : navigator.clipboard.writeText(location.href);
+    const text = `||  लग्नाचे आमंत्रण  ||\n\nआमंत्रण पाहण्यासाठी खालील लिंकवर क्लिक करा.\n\nआपण सहकुटुंब उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत,\nही नम्र विनंती.`;
+    const d = { title: 'शुभ विवाह', text, url: location.href };
+    navigator.share ? navigator.share(d) : navigator.clipboard.writeText(`${text}\n\n${location.href}`);
   }
 }
