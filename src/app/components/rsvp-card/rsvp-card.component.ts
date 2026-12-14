@@ -33,7 +33,7 @@ export class RsvpCardComponent implements OnInit {
   }
 
   share() {
-    const text = `💌 ||  लग्नाचे आमंत्रण  || 💌\n\n🔗 आमंत्रण पाहण्यासाठी खालील लिंकवर क्लिक करा.\n\n🙏 आपण सहकुटुंब उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत ही नम्र विनंती. 🙏`;
+    const text = `💌 ||  लग्नाचे आमंत्रण  || 💌\n\n🔗 आमंत्रण पत्रिका पाहण्यासाठी खालील लिंकवर क्लिक करा.\n\n🙏 आपण सहकुटुंब उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत ही नम्र विनंती. 🙏`;
     const d = { title: 'शुभ विवाह', text, url: location.href };
     navigator.share ? navigator.share(d) : navigator.clipboard.writeText(`${text}\n\n${location.href}`);
   }
