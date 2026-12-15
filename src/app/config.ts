@@ -55,7 +55,7 @@ export const WEDDING = {
   rsvpWhatsApp: '918379993629',              // country code + number, no +
   contactPeople: [
     { name: 'श्री. गणेश दत्ताराम तळेकर (पाटील).', phone: '9004221059', iswhatapp: true },
-    { name: 'सागर रामचंद्र तळेकर (पाटील).', phone: '9370898719', iswhatapp: false },
+    { name: 'श्री. सागर रामचंद्र तळेकर (पाटील).', phone: '9370898719', iswhatapp: false },
     { name: 'कु. श्रीनिवास (गोविंद) राजेंद्र तळेकर (पाटील).', phone: '7709325269', iswhatapp: true },
     // { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629', iswhatapp: true },
   ],
