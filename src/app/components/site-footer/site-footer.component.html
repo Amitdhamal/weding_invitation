@@ -4,11 +4,12 @@
 <!-- <p class="en">With love, {{ w.groomEn }} &amp; {{ w.brideEn }}</p> -->
 <p class="en">समस्त तळेकर परिवार</p>
 <p class="credit">
-  {{ w.credit.textLine1 }}<br />
-  {{ w.credit.textLine2 }}
+  {{ w.credit.textLine1 }} 
   @if (w.credit.url) {
     <a class="credit-button" [href]="w.credit.url" target="_blank" rel="noopener noreferrer">{{ w.credit.name }}</a>
   } @else {
     <b class="credit-button">{{ w.credit.name }}</b>
-  }
+  }<br />
+  {{ w.credit.textLine2 }}
+ 
 </p>
