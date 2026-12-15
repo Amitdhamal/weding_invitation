@@ -3,6 +3,8 @@
   <div role="timer">
     @if (over()) {
       <b>शुभ विवाह संपन्न! 🎉</b>
+    } @else if (started()) {
+      <b>शुभ विवाह चालू</b>
     } @else {
       @for (t of tiles(); track t.l) {
         <span><b>{{ t.v }}</b> {{ t.l }}</span>

@@ -28,6 +28,7 @@ export const WEDDING = {
   groomParents: 'कै. राजेंद्र बाजीराव यादव',
   brideParents: 'सौ. उज्ज्वला व श्री. राजेंद्र एकनाथ तळेकर',
   date: '2027-02-28T16:26:00+05:30',       // Muhurat date & time
+  end_date: '2027-02-28T17:00:00+05:30',       // Muhurat date & time
   groomInfo: {
     photo: './assets/photos/people/groom.jpeg',
     // photo: 'assets/people/groom.jpg',
@@ -55,16 +56,16 @@ export const WEDDING = {
   rsvpWhatsApp: '918379993629',              // country code + number, no +
   contactPeople: [
     { name: 'श्री. गणेश दत्ताराम तळेकर (पाटील).', phone: '9004221059', iswhatapp: true },
-    { name: 'श्री. सागर रामचंद्र तळेकर (पाटील).', phone: '9370898719', iswhatapp: false },
+    { name: 'श्री. सागर रामचंद्र तळेकर (पाटील).', phone: '9096865083', iswhatapp: true },
     { name: 'कु. श्रीनिवास (गोविंद) राजेंद्र तळेकर (पाटील).', phone: '7709325269', iswhatapp: true },
     // { name: 'श्री. राजेंद्र एकनाथ तळेकर.', phone: '8379993629', iswhatapp: true },
   ],
   events: [
     // createEvent('उटणे कार्यक्रम', 'Utane', '२७ फेब्रुवारी', 'सायं ६:००', 'सायं ७:००', '2027-02-27T18:00:00+05:30', '2027-02-27T19:00:00+05:30', './assets/icons/utane.png'),
-    createEvent('सुपारी साखरपुडा', 'Engagement', '२८ फेब्रुवारी', 'सकाळी ११:००', 'दुपारी १२:००', '2027-02-28T11:00:00+05:30', '2027-02-28T12:00:00+05:30', './assets/icons/betel-nut.svg'),
-    createEvent('हळदी समारंभ', 'Haldi ceremony', '२८ फेब्रुवारी', 'दुपारी १:००', 'दुपारी २:००', '2027-02-28T13:00:00+05:30', '2027-02-28T14:00:00+05:30', './assets/icons/haldi.png'),
-    createEvent('स्नेहभोजन', 'Bhojan Samarambha', '२८ फेब्रुवारी', 'दुपारी २:००', 'सायं ८:००', '2027-02-28T14:00:00+05:30', '2027-02-28T20:00:00+05:30', './assets/icons/thali.png'),
-    createEvent('लग्न ', 'Muhurat', '२८ फेब्रुवारी', 'सायं ४:२६', 'सायं ५:२६', '2027-02-28T16:26:00+05:30', '2027-02-28T17:26:00+05:30', './assets/icons/muhurta.png'),
+    createEvent('सुपारी साखरपुडा', 'Engagement', '२८ फेब्रुवारी', 'सकाळी ११:००', 'दुपारी १२:३०', '2027-02-28T11:00:00+05:30', '2027-02-28T12:30:00+05:30', './assets/icons/betel-nut.svg'),
+    createEvent('हळदी समारंभ', 'Haldi ceremony', '२८ फेब्रुवारी', 'दुपारी १:००', 'दुपारी २:३०', '2027-02-28T13:00:00+05:30', '2027-02-28T14:30:00+05:30', './assets/icons/haldi.png'),
+    createEvent('स्नेहभोजन', 'Bhojan Samarambha', '२८ फेब्रुवारी', 'दुपारी १२:००', 'दुपारी ३:००', '2027-02-28T12:00:00+05:30', '2027-02-28T15:00:00+05:30', './assets/icons/thali.png'),
+    createEvent('लग्न ', 'Muhurat', '२८ फेब्रुवारी', 'सायं ४:२६', 'सायं ५:००', '2027-02-28T16:26:00+05:30', '2027-02-28T17:00:00+05:30', './assets/icons/muhurta.png'),
     // { name: 'स्वागत समारंभ', en: 'Reception', when: '१४ फेब्रुवारी, सायं ७:००' },
   ],
   // Add photos and videos to the matching story book below.
@@ -74,17 +75,17 @@ export const WEDDING = {
     {
       title: 'कुंकू कार्यक्रम',
       subtitle: 'Kunku ceremony',
-      photos: ['./assets/photos/Kun_1.jpeg', './assets/photos/Kun_2.jpeg', './assets/photos/Kun_3.jpeg', './assets/photos/Kun_4.jpeg', './assets/photos/Kun_5.jpeg', './assets/photos/Kun_6.jpeg', './assets/photos/Kun_7.jpeg', './assets/photos/Kun_8.jpeg', './assets/photos/Kun_9.jpeg', './assets/photos/Kun_10.jpeg'],
+      photos: ['./assets/photos/Kun_1.jpeg', './assets/photos/Kun_2.jpeg', './assets/photos/Kun_3.jpeg', './assets/photos/Kun_4.jpeg', './assets/photos/Kun_5.jpeg', './assets/photos/Kun_6.jpeg', './assets/photos/Kun_7.jpeg'],
       videos: ['./assets/videos/engagement_1_vid_1.mp4'],
       isNewasset: true,  // optional; shows a "New" badge on the book
     },
-    {
-      title: 'प्री-वेडिंग शूट',
-      subtitle: 'Pre-wedding shoot',
-      photos: [],
-      videos: [],
-      isNewasset: false,
-    },
+    // {
+    //   title: 'प्री-वेडिंग शूट',
+    //   subtitle: 'Pre-wedding shoot',
+    //   photos: [],
+    //   videos: [],
+    //   isNewasset: false,
+    // },
      {
       title: 'केळवण',
       subtitle: 'Pre-wedding feast',

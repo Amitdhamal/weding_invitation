@@ -31,8 +31,10 @@ export class CountdownBarComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(private commonService: CommonService) {}
   @ViewChild('celebrationCanvas') celebrationCanvas?: ElementRef<HTMLCanvasElement>;
 
-  tiles = signal<{ v: string; l: string }[]>([]); over = signal(false);
-  private timer?: any; private target = new Date(WEDDING.date).getTime();
+  tiles = signal<{ v: string; l: string }[]>([]); started = signal(false); over = signal(false);
+  private timer?: any;
+  private target = new Date(WEDDING.date).getTime();
+  private endTarget = new Date(WEDDING.end_date).getTime();
   private fireworksFrame?: number;
   private celebrationStarted = false;
   private rockets: Rocket[] = [];
@@ -58,12 +60,17 @@ export class CountdownBarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private tick() {
     const now = new Date();
-    if (this.target <= now.getTime()) {
+    if (this.endTarget <= now.getTime()) {
       if (!this.over()) {
         this.over.set(true);
         this.commonService.sendMarriageOver(true);
         this.startCelebration();
       }
+      return;
+    }
+    if (this.target <= now.getTime()) {
+      this.started.set(true);
+      this.tiles.set([]);
       return;
     }
 
