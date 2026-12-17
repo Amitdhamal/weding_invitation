@@ -45,6 +45,11 @@
   box-shadow: 0 4px 12px #7a1020;
 }
 
+.copyright {
+  display: block;
+  margin-top: 25px;
+}
+
 .credit a.credit-button:focus-visible {
   outline: 3px solid var(--saffron);
   outline-offset: 3px;
