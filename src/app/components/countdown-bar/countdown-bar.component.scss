@@ -7,13 +7,54 @@ section {
   text-align: center;
 }
 
+.title-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 h2 {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--deep);
   font: 1.4rem 'Tiro Devanagari Marathi', serif;
 }
 
-div {
+.glass-hourglass {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #c99a2e8c;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffffb8, #ffffff38);
+  box-shadow: inset 0 1px 5px #ffffffc9, 0 3px 10px #3a1d121c;
+  backdrop-filter: blur(6px);
+}
+
+.glass-hourglass svg {
+  width: 30px;
+  height: 30px;
+  fill: #fff8;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glass-hourglass .hourglass-frame {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.glass-hourglass .hourglass-sand {
+  fill: var(--gold);
+  stroke: none;
+}
+
+[role='timer'] {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -53,11 +94,26 @@ b {
 }
 
 @media (max-width: 420px) {
-  h2 {
-    font-size: 1.25rem;
+  .title-row {
+    gap: 7px;
   }
 
-  div {
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  .glass-hourglass {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .glass-hourglass svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  [role='timer'] {
     gap: 6px;
     width: calc(100% - 28px);
     padding: 10px 12px;

@@ -30,7 +30,7 @@ export const WEDDING = {
   date: '2027-02-28T16:26:00+05:30',       // Muhurat date & time
   end_date: '2027-02-28T17:00:00+05:30',       // Muhurat date & time
   groomInfo: {
-    photo: './assets/photos/people/groom.jpeg',
+    photo: './assets/photos/people/groom.png',
     // photo: 'assets/people/groom.jpg',
     grandparents: 'कै. बाजीराव धोंडिबा यादव यांचा नातू',
     parents: 'श्रीमती विजया व कै. राजेंद्र बाजीराव यादव यांचे सुपुत्र',
